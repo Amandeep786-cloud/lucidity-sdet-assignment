@@ -1,0 +1,18 @@
+#!/bin/bash
+
+echo "=========================================="
+echo "Cart Offer API Test Suite Execution"
+echo "=========================================="
+
+# Compile the test
+echo "Compiling test..."
+javac src/test/java/com/springboot/SimpleCartOfferTests.java
+
+# Run the test
+echo "Running tests..."
+cd src/test/java
+java SimpleCartOfferTests
+
+echo "=========================================="
+echo "Test Suite Execution Completed"
+echo "=========================================="

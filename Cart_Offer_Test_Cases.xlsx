@@ -1,0 +1,105 @@
+Test Case ID,Test Case Name,Test Category,Priority,Test Description,Pre-conditions,Test Steps,Test Data,Expected Result,Actual Result,Status,Comments
+TC001,FLAT Amount Offer - Basic Scenario,Positive,High,Test basic FLAT amount discount functionality,Offer configured for p1 segment with FLAT 10 amount off,"1. Create offer with FLATX type and value 10 for p1 segment
+2. Apply offer with cart_value=200, user_id=1, restaurant_id=1","cart_value: 200
+user_id: 1
+restaurant_id: 1
+offer_type: FLATX
+offer_value: 10
+customer_segment: [p1]",cart_value: 190,Not Executed,Pending,Basic positive flow test
+TC002,FLAT Percentage Offer - Basic Scenario,Positive,High,Test basic FLAT percentage discount functionality,Offer configured for p2 segment with FLAT 10% off,"1. Create offer with FLAT% type and value 10 for p2 segment
+2. Apply offer with cart_value=200, user_id=2, restaurant_id=1","cart_value: 200
+user_id: 2
+restaurant_id: 1
+offer_type: FLAT%
+offer_value: 10
+customer_segment: [p2]",cart_value: 180,Not Executed,Pending,Basic percentage discount test
+TC003,Multiple Segments Offer,Positive,Medium,Test offer application for multiple customer segments,Offer configured for multiple segments (p1, p2, p3),"1. Create offer for multiple segments
+2. Apply offer for p2 segment","cart_value: 500
+user_id: 2
+restaurant_id: 1
+customer_segment: [p1, p2, p3]",cart_value: 450,Not Executed,Pending,Multi-segment offer test
+TC004,100% Discount,Positive,Medium,Test 100% discount functionality,Offer configured with 100% discount,"1. Create offer with 100% discount
+2. Apply offer","cart_value: 200
+user_id: 1
+restaurant_id: 1
+offer_value: 100",cart_value: 0,Not Executed,Pending,Maximum discount test
+TC005,Cart Value Equal to Offer Value,Positive,Medium,Test when cart value equals offer value,Offer value equals cart value,"1. Create offer with value 10
+2. Apply offer with cart_value=10","cart_value: 10
+user_id: 1
+restaurant_id: 1
+offer_value: 10",cart_value: 0,Not Executed,Pending,Exact match scenario
+TC006,Large Cart Value with Percentage Discount,Positive,Medium,Test percentage discount on large cart values,Large cart value with percentage discount,"1. Create 50% discount offer
+2. Apply offer with large cart value","cart_value: 10000
+user_id: 1
+restaurant_id: 1
+offer_value: 50",cart_value: 5000,Not Executed,Pending,Large value calculation test
+TC007,No Offer for Segment,Negative,High,Test when user segment has no configured offers,No offers configured for p3 segment,"1. Apply offer for p3 segment
+2. Verify no discount applied","cart_value: 200
+user_id: 3
+restaurant_id: 1",cart_value: 200,Not Executed,Pending,No offer scenario
+TC008,Invalid Restaurant ID,Negative,High,Test with non-existent restaurant ID,Restaurant with ID 9999 has no offers,"1. Apply offer for restaurant_id=9999
+2. Verify no discount applied","cart_value: 200
+user_id: 1
+restaurant_id: 9999",cart_value: 200,Not Executed,Pending,Invalid restaurant test
+TC009,Invalid User Segment,Negative,High,Test with user having unknown segment,User with ID 99 has unknown segment,"1. Apply offer for user_id=99
+2. Verify no discount applied","cart_value: 200
+user_id: 99
+restaurant_id: 1",cart_value: 200,Not Executed,Pending,Invalid user segment test
+TC010,Zero Cart Value,Negative,Medium,Test with zero cart value,Cart value is zero,"1. Apply offer with cart_value=0
+2. Verify result","cart_value: 0
+user_id: 1
+restaurant_id: 1",cart_value: 0,Not Executed,Pending,Zero value test
+TC011,Offer Greater Than Cart Value,Negative,Medium,Test when offer value exceeds cart value,Offer value (100) greater than cart value (50),"1. Create offer with value 100
+2. Apply offer with cart_value=50","cart_value: 50
+user_id: 1
+restaurant_id: 1
+offer_value: 100",cart_value: 0,Not Executed,Pending,Over-discount scenario
+TC012,Boundary Percent Discounts - 0%,Edge Case,Medium,Test 0% discount boundary,Offer configured with 0% discount,"1. Create offer with 0% discount
+2. Apply offer","cart_value: 200
+user_id: 1
+restaurant_id: 1
+offer_value: 0",cart_value: 200,Not Executed,Pending,Minimum discount boundary
+TC013,Boundary Percent Discounts - 100%,Edge Case,Medium,Test 100% discount boundary,Offer configured with 100% discount,"1. Create offer with 100% discount
+2. Apply offer","cart_value: 200
+user_id: 1
+restaurant_id: 1
+offer_value: 100",cart_value: 0,Not Executed,Pending,Maximum discount boundary
+TC014,Very Large Cart Values,Edge Case,Low,Test with extremely large cart values,Very large cart value (999999),"1. Create 10% discount offer
+2. Apply offer with very large cart value","cart_value: 999999
+user_id: 1
+restaurant_id: 1
+offer_value: 10",cart_value: 899999,Not Executed,Pending,Large number handling
+TC015,Multiple Offers Configuration,Edge Case,Medium,Test multiple offers for same segment,Multiple offers configured for p1 segment,"1. Create multiple offers for p1
+2. Apply offer and verify first match applied","cart_value: 200
+user_id: 1
+restaurant_id: 1",cart_value: 190,Not Executed,Pending,Multiple offers priority
+TC016,End-to-End Offer Application,Integration,High,Test complete flow from offer creation to application,No pre-conditions,"1. Create offer
+2. Apply offer
+3. Verify result","cart_value: 300
+user_id: 2
+restaurant_id: 2
+offer_type: FLAT%
+offer_value: 15",cart_value: 255,Not Executed,Pending,Complete flow test
+TC017,Multiple Restaurant Offers,Integration,Medium,Test different offers for different restaurants,Offers configured for different restaurants,"1. Create offers for different restaurants
+2. Apply offers for each restaurant
+3. Verify restaurant-specific offers applied","Restaurant 3: FLATX 25
+Restaurant 4: FLAT% 30",Restaurant 3: 175
+Restaurant 4: 140,Not Executed,Pending,Multi-restaurant test
+TC018,Concurrent Users Different Segments,Integration,Medium,Test concurrent users with different segments,Offers configured for different segments,"1. Create offers for p1 and p2 segments
+2. Apply offers for different users
+3. Verify segment-specific offers applied","User 1 (p1): FLATX 10
+User 2 (p2): FLAT% 10",User 1: 190
+User 2: 180,Not Executed,Pending,Concurrent user test
+TC019,Response Time Test,Performance,Medium,Test response time under normal load,Offer configured and ready,"1. Apply offer
+2. Measure response time","cart_value: 200
+user_id: 1
+restaurant_id: 1",Response time < 1000ms,Not Executed,Pending,Performance test
+TC020,Input Validation - Missing Fields,Security,High,Test validation for missing required fields,No pre-conditions,"1. Send request with missing cart_value
+2. Send request with missing user_id
+3. Send request with missing restaurant_id","Missing fields in request body",HTTP 400 Bad Request,Not Executed,Pending,Input validation test
+TC021,Input Validation - Invalid Data Types,Security,High,Test validation for invalid data types,No pre-conditions,"1. Send cart_value as string
+2. Send user_id as string","cart_value: 'invalid'
+user_id: 'invalid'",HTTP 400 Bad Request,Not Executed,Pending,Data type validation
+TC022,Input Validation - Negative Values,Security,Medium,Test validation for negative values,No pre-conditions,"1. Send negative cart_value
+2. Send negative user_id","cart_value: -100
+user_id: -1",HTTP 400 Bad Request,Not Executed,Pending,Negative value validation

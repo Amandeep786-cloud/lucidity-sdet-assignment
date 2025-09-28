@@ -2,10 +2,7 @@ server:
   port: 9001
 spring:
   application:
-    name: student-rest-service
-  profiles:
-    include:
-    - complex
+    name: cart-offer-service
 
 configuration:
   property:

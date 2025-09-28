@@ -10,15 +10,15 @@ import org.springframework.web.bind.annotation.RestController;
 import com.springboot.property.Property;
 import com.springboot.property.ComplexProperty;
 
-@RestController
-@RequestMapping("/confProperty")
+// @RestController
+// @RequestMapping("/confProperty")
 public class ConfigurationPropertyController {
 
-	@Autowired
-	private ComplexProperty complexProperty;
+	// @Autowired
+	// private ComplexProperty complexProperty;
 
-	@GetMapping
-	public List<Property> fetchConfigurationProperties() {
-		return complexProperty.getProperty();
-	}
+	// @GetMapping
+	// public List<Property> fetchConfigurationProperties() {
+	//	return complexProperty.getProperty();
+	// }
 }
